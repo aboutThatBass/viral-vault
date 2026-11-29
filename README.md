@@ -1,86 +1,183 @@
 # Viral Vault
 
-Viral Vault is the Code Goats' CS 3773 online shopping project for trending social-media products.
+An e-commerce platform for trending social media products, developed by the Code Goats for CS 3773 – Software Engineering.
 
-## Current implementation
+## Getting Started
 
-The repository contains the smallest useful starting point for the group's shopping website. It renders one page with Spring Boot, Thymeleaf, and Bootstrap. The example product is **hard-coded** to demonstrate the layout; there is no database, login, search, cart, checkout, or admin panel yet.
+### Prerequisites
 
-## Technology decisions
+- Java JDK 17 or newer
+- Node.js 22.12+ (a supported LTS release recommended)
+- npm
 
-| Area | Current code | Submitted proposal | Decision |
-| --- | --- | --- | --- |
-| Backend | Java Spring Boot | Java Spring Boot | Keep Spring Boot |
-| Frontend | Thymeleaf and Bootstrap | Svelte | Team agreement pending |
-| Database | None configured | SQLite | Team agreement pending; the starter's original next steps suggested PostgreSQL |
+Maven and SQLite do not require separate installations.
 
-The starter's use of Thymeleaf and its PostgreSQL suggestion are not yet team decisions. Record the agreed choices and rationale here before developing those layers.
+### 1. Start the Backend
 
-The project targets Java 17. JDK 21 can build this target; teammates do not need to raise the target to match their installed JDK.
+From the root of the repository:
 
-## Run locally
+**Windows (PowerShell):**
 
-1. Install JDK 17 or newer and ensure Java is available. JDK 21 is suitable.
-2. Open the repository folder in your IDE (for example IntelliJ IDEA or VS Code with the Extension Pack for Java).
-3. Open a terminal in your IDE and check Java: `java -version`.
-4. In the IDE's terminal, start the application using the Maven Wrapper:
+```powershell
+.\mvnw.cmd spring-boot:run
+```
 
-   Windows PowerShell:
-   ```powershell
-   .\mvnw.cmd spring-boot:run
-   ```
+**macOS / Linux:**
 
-   macOS/Linux:
-   ```sh
-   ./mvnw spring-boot:run
-   ```
+```bash
+./mvnw spring-boot:run
+```
 
-5. Open <http://localhost:8080/> in a browser. Keep the terminal running; press Ctrl+C to stop.
+The backend runs at http://localhost:8080. Missing SQLite database tables are initialized on startup.
 
-The wrapper downloads Maven on its first run, and Maven downloads project dependencies. Internet access is needed for those downloads. A separate Maven installation is optional; if you have one, `mvn spring-boot:run` also works.
+### 2. Start the Frontend
 
-If Maven reports a Java configuration error, ensure `JAVA_HOME` points to the installed JDK folder rather than its `bin` folder. If port 8080 is occupied, stop the other server or run with `-Dspring-boot.run.arguments=--server.port=8081` and open port 8081.
+Open a second terminal from the root of the repository:
 
-## Build and check
+```bash
+cd frontend
+npm install
+npm run dev
+```
 
-Windows PowerShell:
+If Windows PowerShell blocks npm scripts due to its execution policy, use:
+
+```powershell
+npm.cmd install
+npm.cmd run dev
+```
+
+### 3. Open the Application
+
+Navigate to **http://localhost:5173** in your browser.
+
+Keep both terminals running while using the application. Press `Ctrl+C` in each terminal to stop the servers.
+
+---
+
+## About
+
+Viral Vault is a full-stack online storefront designed to make discovering and purchasing trending products simple. The application includes a customer-facing storefront and an administrative dashboard for managing store operations.
+
+**Live deployment:** https://viralvault.ryanjhuston.com/
+
+## Features
+
+### Customer Storefront
+
+- Product catalog and individual product pages
+- Account registration and authentication
+- Customer profile management
+- Shopping cart
+- Checkout
+- Discount codes
+- Order history
+
+### Administrative Dashboard
+
+- Administrator authentication
+- Product and inventory management
+- Customer account management
+- Order management
+- Discount code management
+- Product sales and promotions
+
+## Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Svelte 5 | Reactive user interface |
+| SvelteKit | Frontend application framework |
+| TypeScript | Frontend development |
+| Vite | Development server and build tooling |
+| Java 17 | Backend development |
+| Spring Boot | Backend application framework |
+| Spring MVC | REST API endpoints |
+| Spring JDBC | Database access |
+| SQLite | Persistent data storage |
+| BCrypt | Password hashing |
+| Maven | Backend dependency management and builds |
+| Lucide | Interface icons |
+
+## Architecture
+
+Viral Vault uses a client-server architecture with separate frontend and backend applications.
+
+```text
+SvelteKit Frontend
+        |
+     REST API
+        |
+Spring Boot Backend
+        |
+    Spring JDBC
+        |
+  SQLite Database
+```
+
+The frontend handles user interaction and communicates with the backend through REST API endpoints. The backend handles application logic, authentication, and database operations.
+
+## Project Structure
+
+```text
+viral-vault/
+├── frontend/
+│   ├── src/
+│   │   ├── lib/
+│   │   └── routes/
+│   ├── package.json
+│   └── vite.config.ts
+├── src/
+│   ├── main/
+│   │   ├── java/
+│   │   └── resources/
+│   └── test/
+├── pom.xml
+├── mvnw
+├── mvnw.cmd
+├── BACKLOG.md
+└── README.md
+```
+
+## Development
+
+### Frontend Type Checking
+
+From the `frontend` directory:
+
+```bash
+npm run check
+```
+
+### Frontend Production Build
+
+```bash
+npm run build
+```
+
+### Backend Build and Verification
+
+From the root of the repository:
+
+**Windows:**
+
 ```powershell
 .\mvnw.cmd verify
 ```
 
-macOS/Linux:
-```sh
+**macOS / Linux:**
+
+```bash
 ./mvnw verify
 ```
 
-This builds the project and runs any tests present. There are no automated tests in the starter yet; a successful build does not prove shopping functionality exists.
+## Contributors
 
-## What each file does
+Developed by the **Code Goats** as a collaborative semester project for CS 3773 – Software Engineering at the University of Texas at San Antonio.
 
-| File | Role |
-| --- | --- |
-| `pom.xml` | Java version, Spring Boot version, and two web dependencies |
-| `mvnw`, `mvnw.cmd`, `.mvn/wrapper/` | Maven Wrapper: runs a consistent Maven version without a separate installation |
-| `src/main/java/com/codegoats/viralvault/ViralVaultApplication.java` | Starts the Spring Boot server |
-| `src/main/java/com/codegoats/viralvault/web/HomeController.java` | Handles a request to `/` and supplies a message to the page |
-| `src/main/resources/templates/index.html` | Thymeleaf page; Bootstrap classes style the HTML |
-| `src/main/resources/static/images/product-placeholder.svg` | Local example image |
-| `BACKLOG.md` | Requirements, ownership, status, and acceptance criteria |
-
-## Next group steps
-
-1. Agree on the frontend and database, and record the decisions above.
-2. Add the agreed database, Spring Data JPA (or equivalent), and a repeatable schema/seed setup together. Do not add the JPA starter alone: without a configured data source, startup can fail.
-3. Replace the static product card with products queried from the database. Keep image, price, and available quantity on the main sale page.
-4. Build a complete catalog-to-cart-to-order flow before expanding the administrative features.
-5. Add customer pages, cart/checkout, and admin features in separate reviewed pull requests.
-6. Add Spring Security when implementing login and admin permissions. Enforce authorization on the server; do not treat a hidden Admin link as authorization.
-
-## Team workflow
-
-- Use [BACKLOG.md](BACKLOG.md) as the shared feature checklist. Assign owners during planning.
-- Create a feature branch from an up-to-date `main`, implement a focused change, and open a pull request for review.
-- Link implementation issues and pull requests from the backlog. Mark a feature Done only after its acceptance criteria have been demonstrated and reviewed.
-- Record sprint decisions, testing evidence, and architectural changes for the final project report.
-- Commit source and wrapper files, not generated `target/` output or OS files.
-- Do not commit real database passwords or other credentials. Document local configuration when the database is added.
+- [aboutThatBass](https://github.com/aboutThatBass)
+- [elGoge29](https://github.com/elGoge29)
+- [JackStothoff](https://github.com/JackStothoff)
+- [Joshabe1234](https://github.com/Joshabe1234)
+- [Marsbars07](https://github.com/Marsbars07)
+- [Pcordova01](https://github.com/Pcordova01)
